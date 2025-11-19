@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuis Bahasa Indonesia SD</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            color: #333;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .quiz-header {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .quiz-title {
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .welcome-message {
+            font-size: 1.2rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .quiz-content {
+            padding: 40px;
+        }
+
+        .question-container {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .question-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-number {
+            background: #4ecdc4;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        .options-container {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option-button {
+            background: #f8f9fa;
+            border: 3px solid #e9ecef;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .option-button:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+            transform: translateY(-2px);
+        }
+
+        .option-button.selected {
+            background: #2196f3;
+            color: white;
+            border-color: #1976d2;
+        }
+
+        .option-button.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #388e3c;
+        }
+
+        .option-button.incorrect {
+            background: #f44336;
+            color: white;
+            border-color: #d32f2f;
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-bar {
+            background: #ecf0f1;
+            height: 10px;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        .level-indicator {
+            background: #4ecdc4;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .results-container {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .results-container.active {
+            display: block;
+        }
+
+        .final-score {
+            font-size: 3rem;
+            color: #2c3e50;
+            margin: 20px 0;
+        }
+
+        .score-message {
+            font-size: 1.3rem;
+            margin: 20px 0;
+            color: #7f8c8d;
+        }
+
+        .restart-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .review-container {
+            max-height: 400px;
+            overflow-y: auto;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            text-align: left;
+        }
+
+        .review-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #ddd;
+        }
+
+        .review-item.correct {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+
+        .review-item.incorrect {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+        }
+
+        .review-question {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .review-answers {
+            font-size: 0.9rem;
+        }
+
+        .user-answer, .correct-answer-show {
+            margin: 5px 0;
+        }
+
+        .answer-label {
+            font-weight: bold;
+            color: #495057;
+        }
+
+        .answer-text {
+            margin-left: 10px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .correct-answer {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .wrong-answer {
+            background: #f5c6cb;
+            color: #721c24;
+        }
+
+        .emoji {
+            font-size: 2rem;
+            margin: 0 10px;
+        }
+
+        .start-screen {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .start-screen.hidden {
+            display: none;
+        }
+
+        .start-description {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin: 30px 0;
+            line-height: 1.6;
+        }
+
+        .start-btn {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .revision-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .revision-btn {
+            display: block;
+            width: 100%;
+            margin: 5px 0;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .revision-btn.original {
+            background: #667eea;
+            color: white;
+        }
+
+        .revision-btn.green {
+            background: #27ae60;
+            color: white;
+        }
+
+        .revision-btn.rainbow {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            color: white;
+        }
+
+        .revision-btn.blue {
+            background: #3498db;
+            color: white;
+        }
+
+        .revision-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .level-selection {
+            margin: 30px 0;
+        }
+
+        .level-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .level-btn {
+            background: white;
+            border: 3px solid #e9ecef;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-width: 120px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .level-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            border-color: #4ecdc4;
+        }
+
+        .level-btn.active {
+            border-color: #4ecdc4;
+            background: #f0fdfc;
+            transform: translateY(-2px);
+        }
+
+        .level-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .level-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .level-desc {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        @media (max-width: 768px) {
+            .revision-selector {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .quiz-title {
+                font-size: 2rem;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="revision-selector">
+   <div style="font-weight: bold; margin-bottom: 10px; text-align: center;">
+    Pilih Tema:
+   </div><button class="revision-btn original" onclick="applyTheme('original')">🎨 Original</button> <button class="revision-btn green" onclick="applyTheme('green')">🌿 Hijau Alam</button> <button class="revision-btn rainbow" onclick="applyTheme('rainbow')">🌈 Pelangi</button> <button class="revision-btn blue" onclick="applyTheme('blue')">💙 Biru Pro</button>
+  </div>
+  <div class="quiz-container">
+   <div class="quiz-header">
+    <h1 class="quiz-title" id="quizTitle">Kuis Bahasa Indonesia SD</h1>
+    <p class="welcome-message" id="welcomeMessage">Ayo belajar Bahasa Indonesia dengan menyenangkan! 📚✨</p>
+   </div>
+   <div class="start-screen" id="startScreen">
+    <div class="emoji">
+     🎯
+    </div>
+    <div class="start-description">
+     Kuis ini berisi 10 pertanyaan tentang Bahasa Indonesia untuk siswa SD.<br>
+      Pilih level kesulitan dan jawaban yang paling tepat untuk setiap pertanyaan!<br><br><strong>💡 Tip:</strong> Gunakan tombol tema di kanan atas untuk mengubah tampilan!
+    </div>
+    <div class="level-selection">
+     <h3 style="color: #2c3e50; margin-bottom: 20px;">Pilih Level Kesulitan:</h3>
+     <div class="level-buttons"><button class="level-btn active" onclick="selectLevel('mudah')" data-level="mudah">
+       <div class="level-icon">
+        😊
+       </div>
+       <div class="level-name">
+        MUDAH
+       </div>
+       <div class="level-desc">
+        Kelas 1-2 SD
+       </div></button> <button class="level-btn" onclick="selectLevel('sedang')" data-level="sedang">
+       <div class="level-icon">
+        🤔
+       </div>
+       <div class="level-name">
+        SEDANG
+       </div>
+       <div class="level-desc">
+        Kelas 3-4 SD
+       </div></button> <button class="level-btn" onclick="selectLevel('sulit')" data-level="sulit">
+       <div class="level-icon">
+        🧠
+       </div>
+       <div class="level-name">
+        SULIT
+       </div>
+       <div class="level-desc">
+        Kelas 5-6 SD
+       </div></button>
+     </div>
+    </div><button class="start-btn" onclick="startQuiz()">Mulai Kuis</button>
+   </div>
+   <div class="quiz-content" id="quizContent" style="display: none;">
+    <div class="progress-bar">
+     <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="score-display">
+     <div class="level-indicator" id="levelIndicator">
+      Level: MUDAH 😊
+     </div> Skor: <span id="currentScore">0</span> / <span id="totalQuestions">10</span>
+    </div>
+    <div id="questionsContainer"></div>
+    <div class="quiz-controls"><button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled> ← Sebelumnya </button> <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled> Selanjutnya → </button>
+    </div>
+   </div>
+   <div class="results-container" id="resultsContainer">
+    <div class="emoji">
+     🎉
+    </div>
+    <h2 id="completionMessage">Selamat! Kamu telah menyelesaikan kuis!</h2>
+    <div class="final-score" id="finalScore">
+     0/10
+    </div>
+    <div class="score-message" id="scoreMessage"></div>
+    <div class="review-container" id="reviewContainer"><!-- Review akan ditampilkan di sini -->
+    </div><button class="restart-btn" onclick="restartQuiz()">Ulangi Kuis</button>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            quiz_title: "Kuis Bahasa Indonesia SD",
+            welcome_message: "Ayo belajar Bahasa Indonesia dengan menyenangkan! 📚✨",
+            completion_message: "Selamat! Kamu telah menyelesaikan kuis!"
+        };
+
+        const questionsByLevel = {
+            mudah: [
+                {
+                    question: "Apa sinonim dari kata 'cantik'?",
+                    options: ["Jelek", "Indah", "Buruk", "Kotor"],
+                    correct: 1
+                },
+                {
+                    question: "Manakah yang merupakan kata kerja?",
+                    options: ["Buku", "Menulis", "Merah", "Besar"],
+                    correct: 1
+                },
+                {
+                    question: "Apa antonim dari kata 'gelap'?",
+                    options: ["Hitam", "Terang", "Abu-abu", "Suram"],
+                    correct: 1
+                },
+                {
+                    question: "Berapa jumlah huruf dalam abjad Indonesia?",
+                    options: ["24", "25", "26", "27"],
+                    correct: 2
+                },
+                {
+                    question: "Kata 'bermain' termasuk jenis kata apa?",
+                    options: ["Kata benda", "Kata kerja", "Kata sifat", "Kata bilangan"],
+                    correct: 1
+                },
+                {
+                    question: "Apa lawan kata dari 'jauh'?",
+                    options: ["Dekat", "Tinggi", "Besar", "Luas"],
+                    correct: 0
+                },
+                {
+                    question: "Manakah penulisan angka yang benar?",
+                    options: ["Tujuh", "7ujuh", "Tuju", "Tujuuh"],
+                    correct: 0
+                },
+                {
+                    question: "Kata 'merah' menunjukkan?",
+                    options: ["Kegiatan", "Warna", "Tempat", "Waktu"],
+                    correct: 1
+                },
+                {
+                    question: "Apa arti kata 'kecil'?",
+                    options: ["Besar", "Tidak besar", "Tinggi", "Lebar"],
+                    correct: 1
+                },
+                {
+                    question: "Manakah yang termasuk nama bulan?",
+                    options: ["Minggu", "Januari", "Pagi", "Kemarin"],
+                    correct: 1
+                }
+            ],
+            sedang: [
+                {
+                    question: "Manakah kalimat tanya yang benar?",
+                    options: [
+                        "Siapa nama kamu.", 
+                        "Siapa nama kamu?", 
+                        "Siapa nama kamu!", 
+                        "Siapa nama kamu,"
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "Manakah penulisan kata serapan yang benar?",
+                    options: ["Praktek", "Praktik", "Praktiek", "Praktyk"],
+                    correct: 1
+                },
+                {
+                    question: "Apa jenis kata 'cepat' dalam kalimat 'Mobil itu berjalan cepat'?",
+                    options: ["Kata benda", "Kata kerja", "Kata sifat", "Kata keterangan"],
+                    correct: 3
+                },
+                {
+                    question: "Manakah kata yang menggunakan akhiran '-an' dengan benar?",
+                    options: ["Makanan", "Berlarian", "Keindahan", "Berlarian"],
+                    correct: 0
+                },
+                {
+                    question: "Manakah penulisan nama tempat yang benar?",
+                    options: ["jakarta", "Jakarta", "JAKARTA", "JaKaRtA"],
+                    correct: 1
+                },
+                {
+                    question: "Apa fungsi tanda koma (,) dalam kalimat?",
+                    options: ["Mengakhiri kalimat", "Memisahkan unsur kalimat", "Menunjukkan pertanyaan", "Menunjukkan seruan"],
+                    correct: 1
+                },
+                {
+                    question: "Kata 'menyanyi' mendapat imbuhan?",
+                    options: ["me-", "men-", "meny-", "meng-"],
+                    correct: 1
+                },
+                {
+                    question: "Manakah penulisan kata depan yang benar?",
+                    options: [
+                        "Saya datang dari rumah",
+                        "Saya datang darirumah", 
+                        "Saya datang dari-rumah",
+                        "Saya datang drumah"
+                    ],
+                    correct: 0
+                },
+                {
+                    question: "Apa yang dimaksud dengan sinonim?",
+                    options: [
+                        "Kata yang berlawanan arti",
+                        "Kata yang sama arti",
+                        "Kata yang sulit diucapkan",
+                        "Kata yang panjang"
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "Manakah contoh kata ganti orang?",
+                    options: ["Buku", "Saya", "Indah", "Berlari"],
+                    correct: 1
+                }
+            ],
+            sulit: [
+                {
+                    question: "Apa arti dari peribahasa 'Seperti katak dalam tempurung'?",
+                    options: [
+                        "Orang yang suka melompat",
+                        "Orang yang berpikiran sempit",
+                        "Orang yang suka air",
+                        "Orang yang tinggal di desa"
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "Apa makna dari ungkapan 'Kambing hitam'?",
+                    options: ["Kambing berwarna hitam", "Orang yang disalahkan", "Hewan ternak", "Makanan favorit"],
+                    correct: 1
+                },
+                {
+                    question: "Manakah kalimat yang menggunakan majas hiperbola?",
+                    options: [
+                        "Suaranya merdu seperti burung",
+                        "Ia menangis seharian",
+                        "Suaranya menggelegar memecah langit",
+                        "Wajahnya pucat seperti mayat"
+                    ],
+                    correct: 2
+                },
+                {
+                    question: "Apa yang dimaksud dengan homonim?",
+                    options: [
+                        "Kata yang sama tulisan dan ucapan tapi beda arti",
+                        "Kata yang sama artinya",
+                        "Kata yang berlawanan artinya",
+                        "Kata yang sulit diucapkan"
+                    ],
+                    correct: 0
+                },
+                {
+                    question: "Manakah contoh kalimat majemuk bertingkat?",
+                    options: [
+                        "Ayah pergi dan ibu memasak",
+                        "Kami pulang ketika hujan reda",
+                        "Adik menangis tetapi kakak tertawa",
+                        "Dia pandai namun malas"
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "Apa arti peribahasa 'Bagai pungguk merindukan bulan'?",
+                    options: [
+                        "Burung yang suka bulan",
+                        "Mengharapkan sesuatu yang mustahil",
+                        "Malam yang indah",
+                        "Cinta yang tulus"
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "Manakah kata yang menggunakan konfiks (awalan dan akhiran)?",
+                    options: ["Berlari", "Keindahan", "Membaca", "Rumah"],
+                    correct: 1
+                },
+                {
+                    question: "Apa ciri-ciri pantun?",
+                    options: [
+                        "Bersajak a-a-a-a",
+                        "Terdiri dari 2 baris",
+                        "Bersajak a-b-a-b dan terdiri dari 4 baris",
+                        "Tidak memiliki sajak"
+                    ],
+                    correct: 2
+                },
+                {
+                    question: "Manakah contoh kalimat aktif transitif?",
+                    options: [
+                        "Adik tidur nyenyak",
+                        "Ibu memasak nasi",
+                        "Ayah pergi ke kantor",
+                        "Kami bermain di taman"
+                    ],
+                    correct: 1
+                },
+                {
+                    question: "Apa fungsi kata penghubung 'karena' dalam kalimat?",
+                    options: [
+                        "Menunjukkan waktu",
+                        "Menunjukkan sebab",
+                        "Menunjukkan tujuan",
+                        "Menunjukkan pertentangan"
+                    ],
+                    correct: 1
+                }
+            ]
+        };
+
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = [];
+        let quizStarted = false;
+        let selectedLevel = 'mudah';
+        let questions = [];
+
+        // Theme configurations
+        const themes = {
+            original: {
+                bodyBg: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                headerBg: 'linear-gradient(45deg, #ff6b6b, #feca57)',
+                questionBg: '#4ecdc4',
+                progressBg: 'linear-gradient(45deg, #4ecdc4, #44a08d)',
+                primaryBtn: '#ff6b6b',
+                primaryBtnHover: '#ff5252',
+                startBtn: 'linear-gradient(45deg, #ff6b6b, #feca57)',
+                restartBtn: 'linear-gradient(45deg, #667eea, #764ba2)'
+            },
+            green: {
+                bodyBg: 'linear-gradient(135deg, #27ae60 0%, #2ecc71 100%)',
+                headerBg: 'linear-gradient(45deg, #16a085, #27ae60)',
+                questionBg: '#2ecc71',
+                progressBg: 'linear-gradient(45deg, #2ecc71, #27ae60)',
+                primaryBtn: '#27ae60',
+                primaryBtnHover: '#229954',
+                startBtn: 'linear-gradient(45deg, #16a085, #27ae60)',
+                restartBtn: 'linear-gradient(45deg, #27ae60, #2ecc71)'
+            },
+            rainbow: {
+                bodyBg: 'linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #96ceb4 75%, #feca57 100%)',
+                headerBg: 'linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1)',
+                questionBg: '#ff6b6b',
+                progressBg: 'linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4)',
+                primaryBtn: '#ff6b6b',
+                primaryBtnHover: '#ff5252',
+                startBtn: 'linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1)',
+                restartBtn: 'linear-gradient(45deg, #4ecdc4, #45b7d1, #96ceb4)'
+            },
+            blue: {
+                bodyBg: 'linear-gradient(135deg, #3498db 0%, #2980b9 100%)',
+                headerBg: 'linear-gradient(45deg, #2980b9, #3498db)',
+                questionBg: '#3498db',
+                progressBg: 'linear-gradient(45deg, #3498db, #2980b9)',
+                primaryBtn: '#3498db',
+                primaryBtnHover: '#2980b9',
+                startBtn: 'linear-gradient(45deg, #2980b9, #3498db)',
+                restartBtn: 'linear-gradient(45deg, #3498db, #2980b9)'
+            }
+        };
+
+        function applyTheme(themeName) {
+            const theme = themes[themeName];
+            
+            document.body.style.background = theme.bodyBg;
+            document.querySelector('.quiz-header').style.background = theme.headerBg;
+            
+            const questionNumbers = document.querySelectorAll('.question-number');
+            questionNumbers.forEach(el => el.style.background = theme.questionBg);
+            
+            const progressFill = document.getElementById('progressFill');
+            if (progressFill) progressFill.style.background = theme.progressBg;
+            
+            const primaryBtns = document.querySelectorAll('.btn-primary');
+            primaryBtns.forEach(btn => {
+                btn.style.background = theme.primaryBtn;
+                btn.onmouseenter = () => btn.style.background = theme.primaryBtnHover;
+                btn.onmouseleave = () => btn.style.background = theme.primaryBtn;
+            });
+            
+            const startBtn = document.querySelector('.start-btn');
+            if (startBtn) startBtn.style.background = theme.startBtn;
+            
+            const restartBtn = document.querySelector('.restart-btn');
+            if (restartBtn) restartBtn.style.background = theme.restartBtn;
+        }
+
+        function selectLevel(level) {
+            selectedLevel = level;
+            
+            // Update active button
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-level="${level}"]`).classList.add('active');
+        }
+
+        function startQuiz() {
+            // Load questions based on selected level
+            questions = questionsByLevel[selectedLevel];
+            
+            // Update level indicator
+            const levelNames = {
+                'mudah': 'MUDAH 😊',
+                'sedang': 'SEDANG 🤔', 
+                'sulit': 'SULIT 🧠'
+            };
+            document.getElementById('levelIndicator').textContent = `Level: ${levelNames[selectedLevel]}`;
+            
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('quizContent').style.display = 'block';
+            quizStarted = true;
+            displayQuestion();
+            updateProgress();
+        }
+
+        function displayQuestion() {
+            const container = document.getElementById('questionsContainer');
+            const question = questions[currentQuestion];
+            
+            container.innerHTML = `
+                <div class="question-container active">
+                    <div class="question-number">Pertanyaan ${currentQuestion + 1}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options-container">
+                        ${question.options.map((option, index) => `
+                            <button class="option-button" onclick="selectAnswer(${index})" data-option="${index}">
+                                ${String.fromCharCode(65 + index)}. ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            // Restore previous answer if exists
+            if (userAnswers[currentQuestion] !== undefined) {
+                const selectedButton = container.querySelector(`[data-option="${userAnswers[currentQuestion]}"]`);
+                if (selectedButton) {
+                    selectedButton.classList.add('selected');
+                    document.getElementById('nextBtn').disabled = false;
+                }
+            }
+
+            updateNavigationButtons();
+        }
+
+        function selectAnswer(optionIndex) {
+            // Remove previous selection
+            document.querySelectorAll('.option-button').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+
+            // Add selection to clicked option
+            const selectedButton = document.querySelector(`[data-option="${optionIndex}"]`);
+            selectedButton.classList.add('selected');
+
+            // Store answer
+            userAnswers[currentQuestion] = optionIndex;
+
+            // Enable next button
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+                updateProgress();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+                updateProgress();
+            }
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            prevBtn.disabled = currentQuestion === 0;
+            
+            if (currentQuestion === questions.length - 1) {
+                nextBtn.textContent = 'Selesai';
+            } else {
+                nextBtn.textContent = 'Selanjutnya →';
+            }
+
+            nextBtn.disabled = userAnswers[currentQuestion] === undefined;
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function finishQuiz() {
+            // Calculate score
+            score = 0;
+            for (let i = 0; i < questions.length; i++) {
+                if (userAnswers[i] === questions[i].correct) {
+                    score++;
+                }
+            }
+
+            // Show results
+            document.getElementById('quizContent').style.display = 'none';
+            document.getElementById('resultsContainer').classList.add('active');
+            
+            document.getElementById('finalScore').textContent = `${score}/${questions.length}`;
+            
+            let message = "";
+            if (score >= 9) {
+                message = "Luar biasa! Kamu sangat menguasai Bahasa Indonesia! 🌟";
+            } else if (score >= 7) {
+                message = "Bagus sekali! Kamu sudah cukup baik dalam Bahasa Indonesia! 👏";
+            } else if (score >= 5) {
+                message = "Tidak buruk! Terus belajar ya! 📖";
+            } else {
+                message = "Jangan menyerah! Ayo belajar lagi! 💪";
+            }
+            
+            document.getElementById('scoreMessage').textContent = message;
+            
+            // Generate review
+            generateReview();
+        }
+
+        function generateReview() {
+            const reviewContainer = document.getElementById('reviewContainer');
+            let reviewHTML = '<h3 style="color: #2c3e50; margin-bottom: 20px;">📋 Review Jawaban:</h3>';
+            
+            for (let i = 0; i < questions.length; i++) {
+                const question = questions[i];
+                const userAnswer = userAnswers[i];
+                const isCorrect = userAnswer === question.correct;
+                
+                reviewHTML += `
+                    <div class="review-item ${isCorrect ? 'correct' : 'incorrect'}">
+                        <div class="review-question">
+                            <strong>Soal ${i + 1}:</strong> ${question.question}
+                        </div>
+                        <div class="review-answers">
+                            <div class="user-answer">
+                                <span class="answer-label">Jawaban kamu:</span>
+                                <span class="answer-text ${isCorrect ? 'correct-answer' : 'wrong-answer'}">
+                                    ${userAnswer !== undefined ? question.options[userAnswer] : 'Tidak dijawab'}
+                                    ${isCorrect ? '✅' : '❌'}
+                                </span>
+                            </div>
+                            ${!isCorrect ? `
+                                <div class="correct-answer-show">
+                                    <span class="answer-label">Jawaban benar:</span>
+                                    <span class="answer-text correct-answer">
+                                        ${question.options[question.correct]} ✅
+                                    </span>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            reviewContainer.innerHTML = reviewHTML;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = [];
+            quizStarted = false;
+            selectedLevel = 'mudah';
+            questions = [];
+            
+            // Reset level selection
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector('[data-level="mudah"]').classList.add('active');
+            
+            document.getElementById('resultsContainer').classList.remove('active');
+            document.getElementById('startScreen').style.display = 'block';
+            document.getElementById('quizContent').style.display = 'none';
+            
+            document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('currentScore').textContent = '0';
+        }
+
+        // Element SDK Implementation
+        async function onConfigChange(config) {
+            const titleElement = document.getElementById('quizTitle');
+            const welcomeElement = document.getElementById('welcomeMessage');
+            const completionElement = document.getElementById('completionMessage');
+
+            if (titleElement) {
+                titleElement.textContent = config.quiz_title || defaultConfig.quiz_title;
+            }
+            if (welcomeElement) {
+                welcomeElement.textContent = config.welcome_message || defaultConfig.welcome_message;
+            }
+            if (completionElement) {
+                completionElement.textContent = config.completion_message || defaultConfig.completion_message;
+            }
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["quiz_title", config.quiz_title || defaultConfig.quiz_title],
+                ["welcome_message", config.welcome_message || defaultConfig.welcome_message],
+                ["completion_message", config.completion_message || defaultConfig.completion_message]
+            ]);
+        }
+
+        // Initialize SDK when available
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        // Initialize display
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('totalQuestions').textContent = questions.length;
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99fbe32bd2146047',t:'MTc2MzM0NzQ3OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
